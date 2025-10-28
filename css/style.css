@@ -1,0 +1,300 @@
+/* ============================================ GOOGLE FONTS ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* ============================================ GLOBAL STYLES ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+
+:root {
+  --bg-color: #f8f9fa;
+  --blue-color: #2563eb;
+  --green-color: #10b981;
+  --red-color: #ef4444;
+  --body-font: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-family: var(--body-font);
+    background-color: var(--bg-color);
+    flex-direction: column;
+}
+
+.container {
+   position: relative; /* ❌ düyməsi üçün lazımdır */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1); /* kölgəni daha yumşaq etdik */
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  background-color: #fff; /* forma ağ fonlu olmalıdır */
+  width: 100%;
+  max-width: 600px;
+}
+
+.add__cart {
+  color: var(--blue-color);
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+}
+
+.box > label {
+  margin-bottom: 3px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.box > input,
+.box > textarea {
+  border: 1px solid #d1d5db;
+  font-size: 14px; /* oxunaqlıq üçün 12px → 14px */
+  padding: 10px;
+  border-radius: 8px; /* daha yumşaq künclər */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.box > input:focus,
+.box > textarea:focus {
+  border-color: var(--blue-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); /* mavi focus kölgəsi */
+}
+
+textarea {
+  resize: vertical;
+}
+
+.card__edit-content {
+  display: flex;
+  width: 100%;
+  row-gap: 15px;
+  flex-direction: column;
+}
+
+.add__btn {
+  background-color: #10b981;
+  color: #fff;
+  border: none;
+  padding-block: 12px;
+  position: relative;
+  font-style: normal;
+  font-size: 15px;
+  border-radius: 5px;
+  
+}
+
+.add__btn:is(:hover, :focus) {
+  opacity: 0.8;
+}
+
+.color__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.color__content > input[type="color"] {
+  width: 50px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Mobil üçün rəng seçici alt sətirdə olsun */
+@media (max-width: 600px) {
+  .color__content {
+    align-items: flex-start;
+  }
+
+  .color__content > input[type="color"] {
+    margin-top: 5px;
+  }
+}
+
+/* ============================================ ƏLAVƏ ET DÜYMƏSİ ============================================ */
+.add__btn {
+  background-color: var(--green-color);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, background-color 0.2s;
+  width: 100%;
+}
+
+.add__btn:hover,
+.add__btn:focus {
+  opacity: 1;
+  background-color: #0da271; /* tünd yaşıl */
+}
+
+/* ============================================ ❌ DÜYMƏSİ (JS ilə əlavə olunur) ============================================ */
+.container > button[innerHTML="❌"] {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--red-color);
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container > button[innerHTML="❌"]:hover {
+  color: #b91c1c;
+}
+
+/* ============================================ KARTLAR KONTENTİ ============================================ */
+.card__content {
+  display: flex;
+  flex-wrap: wrap; /* çoxlu kartlar sığmazsa yeni sətirə keçsin */
+  justify-content: center;
+  gap: 25px; /* kartlar arası boşluq */
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 15px;
+  margin-top: 10px;
+}
+
+/* ============================================ TƏK KART STİLİ ============================================ */
+.card {
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #fef9c3; /* default fon — oxunaqlı mətn üçün */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 320px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Kateqoriya etiketi */
+.card__category {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+/* Başlıq */
+.card__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+/* Məzmun */
+.card__description {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+/* Düymələr konteyneri */
+.card__buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.card__buttons button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s;
+}
+
+.card__buttons button i {
+  font-size: 16px;
+}
+
+.edit-btn i {
+  color: var(--blue-color);
+}
+
+.delete-btn i {
+  color: var(--red-color);
+}
+
+.edit-btn:hover {
+  background-color: #dbeafe;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+}
+
+/* ============================================ RESPONSIVE (MOBİL) ============================================ */
+@media (max-width: 768px) {
+  .container {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  .card__content {
+    gap: 20px;
+    padding: 0 10px;
+  }
+
+  .card {
+    max-width: 100%;
+  }
+
+  .add__cart {
+    font-size: 22px;
+  }
+
+  .box > input,
+  .box > textarea {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card__buttons {
+    gap: 8px;
+  }
+
+  .card__buttons button {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <!-- ================================= CSS ================================= -->
+  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- ================================= REMIX ICONS ================================= -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet"/>
+
+
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="add__cart" id="addCart">➕ Yeni Kart Əlavə Et</h1>
+    <div class="card__edit-content">
+
+      <div class="category__content box">
+        <label for="category">📂 Kateqoriya</label>
+        <input type="text" name="category" id="categoryOpt" placeholder="Məsələn: Kitablar, Filmlər">
+      </div>
+
+      <div class="title__content box">
+        <label for="title">📝 Başlıq</label>
+        <input type="text" name="title" id="titleInput" placeholder="Kartın başlığını yazın...">
+      </div>
+
+      <div class="description__content box">
+        <label for="description">📖 Məzmun</label>
+        <textarea name="description" id="descriptionArea" placeholder="Kart haqqında qısa məlumat"></textarea>
+      </div>
+
+      <div class="color__content box">
+        <label for="color">🎨 Fon rəngi</label>
+        <input type="color" id="colorInp">
+      </div>
+
+      <button class="add__btn" id="addBtn">✅ Əlavə Et</button>
+    </div>
+  </div>
+
+  <div class="card__content" id="cardContent"></div>
+
+  <!-- ================================= JS ================================= -->
+  <script src="./js/card.js"></script>
+</body>
+</html>
